@@ -1,0 +1,206 @@
+{
+  "testWords": [
+    {
+      "id": 1,
+      "word": "accommodate",
+      "phonetic": "/əˈkɒmədeɪt/",
+      "definition": "To provide lodging or sufficient space for; to adapt or adjust to",
+      "partOfSpeech": "verb",
+      "etymology": "Latin accommodatus, past participle of accommodare",
+      "languageOfOrigin": "Latin",
+      "exampleSentence": "The hotel can accommodate up to 200 guests during the conference.",
+      "difficulty": "intermediate",
+      "category": "academic"
+    },
+    {
+      "id": 2,
+      "word": "chrysanthemum",
+      "phonetic": "/krɪˈsænθəməm/",
+      "definition": "A plant of the daisy family with brightly colored ornamental flowers",
+      "partOfSpeech": "noun",
+      "etymology": "Greek chrysos (gold) + anthemon (flower)",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "The garden was filled with beautiful yellow chrysanthemums in the fall.",
+      "difficulty": "advanced",
+      "category": "nature"
+    },
+    {
+      "id": 3,
+      "word": "necessary",
+      "phonetic": "/ˈnɛsəˌsɛri/",
+      "definition": "Required to be done, achieved, or present; essential",
+      "partOfSpeech": "adjective",
+      "etymology": "Latin necessarius",
+      "languageOfOrigin": "Latin",
+      "exampleSentence": "It is necessary to study hard for the spelling bee competition.",
+      "difficulty": "intermediate",
+      "category": "academic"
+    },
+    {
+      "id": 4,
+      "word": "pterodactyl",
+      "phonetic": "/ˌtɛrəˈdæktɪl/",
+      "definition": "An extinct flying reptile of the Jurassic and Cretaceous periods",
+      "partOfSpeech": "noun",
+      "etymology": "Greek pteron (wing) + daktylos (finger)",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "The pterodactyl was one of the first vertebrates to achieve powered flight.",
+      "difficulty": "advanced",
+      "category": "science"
+    },
+    {
+      "id": 5,
+      "word": "rhythm",
+      "phonetic": "/ˈrɪðəm/",
+      "definition": "A strong, regular, repeated pattern of movement or sound",
+      "partOfSpeech": "noun",
+      "etymology": "Greek rhythmos",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "The dancers moved to the rhythm of the music.",
+      "difficulty": "intermediate",
+      "category": "arts"
+    },
+    {
+      "id": 6,
+      "word": "embarrass",
+      "phonetic": "/ɪmˈbærəs/",
+      "definition": "To cause someone to feel awkward, self-conscious, or ashamed",
+      "partOfSpeech": "verb",
+      "etymology": "French embarrasser",
+      "languageOfOrigin": "French",
+      "exampleSentence": "She didn't want to embarrass him by correcting his pronunciation in public.",
+      "difficulty": "intermediate",
+      "category": "emotion"
+    },
+    {
+      "id": 7,
+      "word": "onomatopoeia",
+      "phonetic": "/ˌɒnəˌmætəˈpiːə/",
+      "definition": "The formation of a word from a sound associated with what is named",
+      "partOfSpeech": "noun",
+      "etymology": "Greek onoma (name) + poiein (to make)",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "Words like 'buzz' and 'hiss' are examples of onomatopoeia.",
+      "difficulty": "advanced",
+      "category": "language"
+    },
+    {
+      "id": 8,
+      "word": "beautiful",
+      "phonetic": "/ˈbjuːtɪfəl/",
+      "definition": "Pleasing the senses or mind aesthetically",
+      "partOfSpeech": "adjective",
+      "etymology": "Middle English, from Old French",
+      "languageOfOrigin": "French",
+      "exampleSentence": "The sunset painted a beautiful picture across the evening sky.",
+      "difficulty": "beginner",
+      "category": "descriptive"
+    },
+    {
+      "id": 9,
+      "word": "reconnaissance",
+      "phonetic": "/rɪˈkɒnɪsəns/",
+      "definition": "Military observation of a region to locate an enemy or ascertain strategic features",
+      "partOfSpeech": "noun",
+      "etymology": "French reconnaissance",
+      "languageOfOrigin": "French",
+      "exampleSentence": "The troops conducted reconnaissance before advancing into enemy territory.",
+      "difficulty": "advanced",
+      "category": "military"
+    },
+    {
+      "id": 10,
+      "word": "psychology",
+      "phonetic": "/saɪˈkɒlədʒi/",
+      "definition": "The scientific study of the human mind and its functions",
+      "partOfSpeech": "noun",
+      "etymology": "Greek psyche (soul) + logos (study)",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "She decided to major in psychology to better understand human behavior.",
+      "difficulty": "intermediate",
+      "category": "science"
+    },
+    {
+      "id": 11,
+      "word": "antidisestablishmentarianism",
+      "phonetic": "/ˌæntidɪsɪˌstæblɪʃmənˈtɛːrɪənɪzəm/",
+      "definition": "Opposition to the disestablishment of the Church of England",
+      "partOfSpeech": "noun",
+      "etymology": "Anti- + disestablishmentarianism",
+      "languageOfOrigin": "English",
+      "exampleSentence": "Antidisestablishmentarianism was a significant political position in 19th century Britain.",
+      "difficulty": "expert",
+      "category": "political"
+    },
+    {
+      "id": 12,
+      "word": "pharaoh",
+      "phonetic": "/ˈfɛəroʊ/",
+      "definition": "A ruler in ancient Egypt",
+      "partOfSpeech": "noun",
+      "etymology": "Hebrew par'oh, from Egyptian pr-aa (great house)",
+      "languageOfOrigin": "Egyptian",
+      "exampleSentence": "The pharaoh was considered a god-like figure in ancient Egyptian society.",
+      "difficulty": "intermediate",
+      "category": "history"
+    },
+    {
+      "id": 13,
+      "word": "kaleidoscope",
+      "phonetic": "/kəˈlaɪdəskoʊp/",
+      "definition": "A toy consisting of a tube containing mirrors and pieces of colored glass",
+      "partOfSpeech": "noun",
+      "etymology": "Greek kalos (beautiful) + eidos (form) + skopein (to look)",
+      "languageOfOrigin": "Greek",
+      "exampleSentence": "The child was fascinated by the changing patterns in the kaleidoscope.",
+      "difficulty": "advanced",
+      "category": "objects"
+    },
+    {
+      "id": 14,
+      "word": "entrepreneur",
+      "phonetic": "/ˌɑntrəprəˈnɜr/",
+      "definition": "A person who organizes and operates a business, taking on financial risks",
+      "partOfSpeech": "noun",
+      "etymology": "French entrepreneur",
+      "languageOfOrigin": "French",
+      "exampleSentence": "The young entrepreneur started her tech company in her garage.",
+      "difficulty": "intermediate",
+      "category": "business"
+    },
+    {
+      "id": 15,
+      "word": "schadenfreude",
+      "phonetic": "/ˈʃɑdənˌfrɔɪdə/",
+      "definition": "Pleasure derived from another person's misfortune",
+      "partOfSpeech": "noun",
+      "etymology": "German schaden (damage) + freude (joy)",
+      "languageOfOrigin": "German",
+      "exampleSentence": "She felt a twinge of schadenfreude when her rival failed the test.",
+      "difficulty": "advanced",
+      "category": "emotion"
+    }
+  ],
+  "testConfigurations": {
+    "beginner": {
+      "timeLimit": 90,
+      "wordCount": 5,
+      "difficulty": ["beginner", "intermediate"]
+    },
+    "intermediate": {
+      "timeLimit": 90,
+      "wordCount": 8,
+      "difficulty": ["intermediate", "advanced"]
+    },
+    "advanced": {
+      "timeLimit": 90,
+      "wordCount": 10,
+      "difficulty": ["advanced", "expert"]
+    },
+    "custom": {
+      "timeLimit": 90,
+      "wordCount": 10,
+      "difficulty": ["beginner", "intermediate", "advanced", "expert"]
+    }
+  }
+}

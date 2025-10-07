@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Bee - Deploy Instructions</title>
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        h1 { color: #667eea; text-align: center; }
+        .deployment-option {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .easy { border-left-color: #28a745; }
+        .medium { border-left-color: #ffc107; }
+        .advanced { border-left-color: #dc3545; }
+        code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; }
+        .status { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; color: white; }
+        .status.easy { background: #28a745; }
+        .status.medium { background: #ffc107; }
+        .status.advanced { background: #dc3545; }
+        .note { background: #e3f2fd; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐝 Spelling Bee - Deployment Guide</h1>
+        
+        <div class="note">
+            <strong>📁 Files to Deploy:</strong> Include all files EXCEPT <code>node_modules/</code> folder. 
+            The app can run without a server since it's purely client-side!
+        </div>
+
+        <div class="deployment-option easy">
+            <h3><span class="status easy">EASY</span> Static File Hosting</h3>
+            <p><strong>Best for:</strong> Quick deployment, no server management needed</p>
+            <ul>
+                <li><strong>Netlify:</strong> Drag & drop the project folder at <a href="https://netlify.com">netlify.com</a></li>
+                <li><strong>Vercel:</strong> Upload at <a href="https://vercel.com">vercel.com</a></li>
+                <li><strong>GitHub Pages:</strong> Push to GitHub and enable Pages in repo settings</li>
+                <li><strong>Surge.sh:</strong> Run <code>npx surge</code> in project folder</li>
+            </ul>
+        </div>
+
+        <div class="deployment-option medium">
+            <h3><span class="status medium">MEDIUM</span> Cloud Platforms</h3>
+            <p><strong>Best for:</strong> Scalable hosting with custom domains</p>
+            <ul>
+                <li><strong>Heroku:</strong> Free tier available, auto-scaling</li>
+                <li><strong>Railway:</strong> Easy GitHub integration</li>
+                <li><strong>DigitalOcean:</strong> App Platform with GitHub sync</li>
+            </ul>
+        </div>
+
+        <div class="deployment-option advanced">
+            <h3><span class="status advanced">ADVANCED</span> Custom Server</h3>
+            <p><strong>Best for:</strong> Full control, custom configurations</p>
+            <ul>
+                <li><strong>VPS/Cloud Server:</strong> Run <code>npm start</code> with PM2</li>
+                <li><strong>Docker:</strong> Containerized deployment</li>
+                <li><strong>Local Network:</strong> Share via local IP address</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>🚀 Quick Start:</strong> 
+            <ol>
+                <li>Test locally: <code>npm start</code> → Open <code>http://localhost:3000</code></li>
+                <li>For static hosting: Upload all files except <code>node_modules/</code></li>
+                <li>For Node.js hosting: Include <code>package.json</code> and run <code>npm install</code></li>
+            </ol>
+        </div>
+
+        <div class="note">
+            <strong>✨ Features:</strong>
+            <ul>
+                <li>📱 Mobile responsive design</li>
+                <li>🗣️ Text-to-speech pronunciation</li>
+                <li>🔤 Letter-by-letter spelling</li>
+                <li>📖 Dictionary definitions & etymology</li>
+                <li>⚡ Works offline for searched words</li>
+                <li>🎨 Progressive Web App (PWA) ready</li>
+            </ul>
+        </div>
+
+        <p style="text-align: center; margin-top: 2rem;">
+            <a href="index.html" style="background: #667eea; color: white; padding: 10px 20px; text-decoration: none; border-radius: 8px; display: inline-block;">
+                🐝 Launch Spelling Bee App
+            </a>
+        </p>
+    </div>
+</body>
+</html>

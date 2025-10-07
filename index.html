@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spelling Bee - Word Explorer</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/brands.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-spell-check"></i> Spelling Bee</h1>
+            <p class="subtitle">Explore words, learn pronunciations, and discover meanings</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="wordInput" placeholder="Enter a word to explore or click microphone to speak..." autocomplete="off">
+                    <button id="micBtn" class="mic-btn" aria-label="Speak word">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="clearBtn" class="clear-btn" aria-label="Clear input">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button id="searchBtn" aria-label="Search word">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="quick-actions">
+                    <button id="pronounceBtn" class="action-btn" disabled>
+                        <i class="fas fa-volume-up"></i> Pronounce
+                    </button>
+                    <button id="historyBtn" class="action-btn">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                    <button id="takeTestBtn" class="action-btn test-btn">
+                        <i class="fas fa-graduation-cap"></i> Take Test
+                    </button>
+                    <button id="testResultsBtn" class="action-btn">
+                        <i class="fas fa-chart-bar"></i> Test Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Test Section -->
+            <div id="testSection" class="test-section" style="display: none;">
+                <div class="test-setup">
+                    <h3><i class="fas fa-graduation-cap"></i> Spelling Bee Test</h3>
+                    <div class="test-config">
+                        <div class="config-group">
+                            <label for="testDifficulty">Test Level:</label>
+                            <select id="testDifficulty">
+                                <option value="beginner">Beginner (5 words)</option>
+                                <option value="intermediate" selected>Intermediate (8 words)</option>
+                                <option value="advanced">Advanced (10 words)</option>
+                                <option value="custom">Custom Mix (10 words)</option>
+                            </select>
+                        </div>
+                        <div class="config-group">
+                            <label for="testTimeLimit">Time per word (seconds):</label>
+                            <input type="range" id="testTimeLimit" min="60" max="180" value="90" step="15">
+                            <span id="timeLimitDisplay">90s</span>
+                        </div>
+                        <button id="startTestBtn" class="start-test-btn">
+                            <i class="fas fa-play"></i> Start Test
+                        </button>
+                    </div>
+                </div>
+
+                <div id="activeTest" class="active-test" style="display: none;">
+                    <div class="test-header">
+                        <div class="test-progress">
+                            <span id="questionNumber">Question 1</span> of <span id="totalQuestions">10</span>
+                        </div>
+                        <div class="test-timer">
+                            <i class="fas fa-clock"></i>
+                            <span id="timeRemaining">90</span>s
+                        </div>
+                        <div class="test-score">
+                            Score: <span id="currentScore">0</span>/<span id="totalPossible">0</span>
+                        </div>
+                    </div>
+
+                    <div class="test-word-display">
+                        <h2 id="testWord">Loading...</h2>
+                        <div class="test-controls">
+                            <button id="listenWordBtn" class="test-action-btn">
+                                <i class="fas fa-volume-up"></i> Listen to Word
+                            </button>
+                            <button id="skipQuestionBtn" class="test-action-btn secondary">
+                                <i class="fas fa-forward"></i> Skip Question
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="test-questions">
+                        <div id="currentTestQuestion" class="test-question">
+                            <h4 id="questionText">What is the definition?</h4>
+                            <div class="answer-input">
+                                <textarea id="testAnswer" placeholder="Speak your answer or type here..." rows="3"></textarea>
+                                <div class="answer-controls">
+                                    <button id="testMicBtn" class="test-mic-btn">
+                                        <i class="fas fa-microphone"></i> Speak Answer
+                                    </button>
+                                    <button id="submitAnswerBtn" class="submit-answer-btn">
+                                        <i class="fas fa-check"></i> Submit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="navigation-controls">
+                            <button id="nextQuestionBtn" class="next-question-btn" style="display: none;">
+                                <i class="fas fa-arrow-right"></i> Next Question
+                            </button>
+                            <div class="voice-commands">
+                                <small><i class="fas fa-info-circle"></i> Say "next" or "next question" to continue</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="testResults" class="test-results" style="display: none;">
+                    <div class="results-header">
+                        <h3><i class="fas fa-trophy"></i> Test Complete!</h3>
+                        <div class="final-score">
+                            <span id="finalScore">0</span>/<span id="finalTotal">10</span>
+                            <div class="score-percentage">(<span id="scorePercentage">0</span>%)</div>
+                        </div>
+                    </div>
+                    <div id="detailedResults" class="detailed-results"></div>
+                    <div class="results-actions">
+                        <button id="retakeTestBtn" class="action-btn">
+                            <i class="fas fa-redo"></i> Retake Test
+                        </button>
+                        <button id="viewAllResultsBtn" class="action-btn">
+                            <i class="fas fa-chart-line"></i> View All Results
+                        </button>
+                        <button id="backToSearchBtn" class="action-btn">
+                            <i class="fas fa-search"></i> Back to Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Results History -->
+            <div id="testHistorySection" class="test-history-section" style="display: none;">
+                <div class="history-header">
+                    <h3><i class="fas fa-chart-bar"></i> Test Results History</h3>
+                    <div class="history-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Tests Taken:</span>
+                            <span id="totalTests">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Score:</span>
+                            <span id="averageScore">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score:</span>
+                            <span id="bestScore">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="testHistoryList" class="test-history-list">
+                    <p class="no-history">No tests taken yet</p>
+                </div>
+            </div>
+
+            <div id="historySection" class="history-section" style="display: none;">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Search History</h3>
+                    <button id="clearHistoryBtn" class="clear-history-btn">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <p class="no-history">No words searched yet</p>
+                </div>
+            </div>
+
+            <div id="results" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <div class="word-header">
+                        <h2 id="currentWord"></h2>
+                        <span id="phonetic" class="phonetic"></span>
+                    </div>
+                    <div class="image-preview-area">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-book"></i> Definition</h3>
+                        <div id="definitions" class="definitions-list"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-globe"></i> Etymology</h3>
+                        <p id="origin" class="origin-text">Origin information not available</p>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-tags"></i> Part of Speech</h3>
+                        <div id="partOfSpeech" class="pos-tags"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-quote-left"></i> Example Usage</h3>
+                        <div id="examples" class="examples-list"></div>
+                    </div>
+                </div>
+
+                <div class="spelling-section">
+                    <h3><i class="fas fa-spell-check"></i> Letter by Letter</h3>
+                    <div id="spellingDisplay" class="spelling-display"></div>
+                    <div class="spelling-controls">
+                        <button id="playSpellingBtn" class="spelling-btn">
+                            <i class="fas fa-play"></i> Play Spelling
+                        </button>
+                        <button id="pauseSpellingBtn" class="spelling-btn" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <div class="speed-control">
+                            <label for="speedRange">Speed:</label>
+                            <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1">
+                            <span id="speedValue">1x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Always show external search options -->
+                <div id="externalSearchOptions" class="external-search-section">
+                    <h3><i class="fas fa-external-link-alt"></i> Get Etymology from Oxford & Other Sources</h3>
+                    <div id="searchButtons" class="search-buttons"></div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Looking up word...</p>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="errorText"></p>
+                <details class="error-details">
+                    <summary>Debug Information</summary>
+                    <div id="debugInfo"></div>
+                </details>
+            </div>
+
+            <div class="test-section">
+                <h3>Quick Test Words</h3>
+                <div class="test-words">
+                    <div class="test-category">
+                        <span class="category-label">English:</span>
+                        <button class="test-word-btn" data-word="hello">hello</button>
+                        <button class="test-word-btn" data-word="beautiful">beautiful</button>
+                        <button class="test-word-btn" data-word="pronunciation">pronunciation</button>
+                    </div>
+                    <div class="test-category">
+                        <span class="category-label">French Origin:</span>
+                        <button class="test-word-btn" data-word="restaurant">restaurant</button>
+                        <button class="test-word-btn" data-word="cafe">café</button>
+                        <button class="test-word-btn" data-word="entrepreneur">entrepreneur</button>
+                    </div>
+                    <div class="test-category">
+                        <span class="category-label">Spanish Origin:</span>
+                        <button class="test-word-btn" data-word="fiesta">fiesta</button>
+                        <button class="test-word-btn" data-word="plaza">plaza</button>
+                        <button class="test-word-btn" data-word="siesta">siesta</button>
+                    </div>
+                    <div class="test-category">
+                        <span class="category-label">German Origin:</span>
+                        <button class="test-word-btn" data-word="kindergarten">kindergarten</button>
+                        <button class="test-word-btn" data-word="schadenfreude">schadenfreude</button>
+                        <button class="test-word-btn" data-word="wanderlust">wanderlust</button>
+                    </div>
+                    <div class="test-category">
+                        <span class="category-label">Italian Origin:</span>
+                        <button class="test-word-btn" data-word="piano">piano</button>
+                        <button class="test-word-btn" data-word="pasta">pasta</button>
+                        <button class="test-word-btn" data-word="opera">opera</button>
+                    </div>
+                    <div class="test-category">
+                        <span class="category-label">Test Cases:</span>
+                        <button class="test-word-btn" data-word="nonexistentword">nonexistentword</button>
+                        <button class="test-word-btn" data-word="brandnewterm">brandnewterm</button>
+                        <button class="test-word-btn" data-word="testword123">testword123</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
